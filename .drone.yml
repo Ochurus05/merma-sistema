@@ -1,0 +1,9 @@
+kind: pipeline
+type: docker
+name: sistema-merma
+
+steps:
+  - name: compilar-y-probar
+    image: maven:3-eclipse-temurin-17
+    commands:
+      - mvn -B clean verify
