@@ -62,7 +62,7 @@ Infraestructura
 
 Instalación
 1. Clonar repositorio
-git clone https://github.com/tu-usuario/sistema-merma-mcd.git
+git clone git clone https://github.com/Ochurus05/merma-sistema.git
 cd sistema-merma-mcd
 2. Abrir en NetBeans
 File → Open Project
@@ -109,7 +109,7 @@ Contribución
 Pasos para contribuir
 
 # 1. Clonar repo
-git clone https://github.com/tu-usuario/sistema-merma-mcd.git
+git clone git clone https://github.com/Ochurus05/merma-sistema.git
 
 # 2. Crear branch
 git checkout -b feature/nueva-funcionalidad
@@ -123,7 +123,7 @@ git push origin feature/nueva-funcionalidad
 
 # 5. Crear Pull Request en GitHub
 Flujo de trabajo
-°master → producción
+°main → producción
 °develop → desarrollo
 °branches → features
 
@@ -147,6 +147,29 @@ Archivo generado:
 sistema-merma.jar
 Ejecución
 java -jar sistema-merma.jar
+
+## Control de versiones e integración continua
+
+El proyecto utiliza las siguientes herramientas:
+
+- GitHub: alojamiento del código fuente y control de versiones.
+- Zube: organización y seguimiento de historias de usuario y tareas.
+- Drone CI: integración continua y validación automática del proyecto.
+
+### Ramas principales
+
+- main: contiene la versión estable del proyecto.
+- develop: se utiliza para integrar y probar cambios durante el desarrollo.
+
+### Integración continua con Drone
+
+Se configuró un pipeline mediante el archivo `.drone.yml`.
+
+El pipeline ejecuta el siguiente comando:
+
+mvn -B clean verify
+
+Este proceso permite compilar el proyecto y ejecutar las pruebas automatizadas utilizando Java 17 y Maven.
 📌 Notas finales
 
 Este proyecto fue desarrollado con fines académicos para mejorar el proceso de captura de merma en operaciones reales de McDonald's, aplicando buenas prácticas de desarrollo, control de versiones y gestión de proyectos.
