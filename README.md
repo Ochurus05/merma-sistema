@@ -1,175 +1,169 @@
-# merma-sistema
-app control de merma mcdonalds
+# Sistema de Registro y Control de Merma
 
-Sistema de Gestión de Merma – McDonald's
+**Proyecto:** merma-sistema  
+**Aplicación de escritorio para la gestión de merma en McDonald's**
 
-Descripción
+## 1. Descripción del proyecto
 
-Este proyecto consiste en el desarrollo de una aplicación de escritorio en Java que permite registrar, gestionar y analizar la merma de productos dentro de una sucursal de McDonald's, facilitando la captura de datos y reduciendo errores humanos en el proceso operativo.
+Este proyecto consiste en el desarrollo de una aplicación de escritorio en Java que permite registrar, gestionar y analizar la merma de productos dentro de una sucursal de McDonald's.
 
-Problema identificado
+Su objetivo es facilitar el control de desperdicios, mejorar la captura de información y proporcionar reportes que apoyen la toma de decisiones en el área de producción.
 
-Actualmente, el registro de merma en la operación diaria presenta las siguientes problemáticas:
+## 2. Problema identificado
 
-Captura manual lenta
-Errores humanos en el registro
-Falta de datos en tiempo real
-Pérdida o inconsistencia de información
+El registro de merma en la operación diaria puede presentar las siguientes problemáticas:
 
-Solución
+- Captura manual lenta.
+- Errores humanos durante el registro.
+- Falta de información organizada.
+- Pérdida o inconsistencia de datos.
+- Dificultad para consultar registros anteriores.
+
+## 3. Solución propuesta
 
 Se desarrolló una aplicación que permite:
 
-Registro rápido de merma (manual)
-Generación automática de merma (simulación)
-Almacenamiento en archivo CSV
-Generación de reportes semanales y mensuales
+- Gestionar el catálogo de productos.
+- Registrar merma manualmente.
+- Realizar registros automáticos mediante la funcionalidad disponible en la aplicación.
+- Almacenar información en archivos CSV.
+- Consultar el historial de registros.
+- Generar reportes semanales y mensuales.
 
-Arquitectura
+## 4. Arquitectura del sistema
 
-           Usuario
-              ↓  
-     Aplicación Java (Swing)
-              ↓
-       Lógica de negocio
-              ↓
-   Archivo CSV (persistencia)
+La aplicación utiliza una arquitectura local de escritorio.
 
-  
-Tabla de Contenidos
-  °Requerimientos
-  °Instalación
-  °Configuración
-  °Uso
-  °Contribución
-  °Roadmap
-  
-Requerimientos
--Software
-  °Java JDK 17 o superior
-  °NetBeans IDE
-  °Git
-  °Maven
+```text
+       Usuario
+          |
+          v
+   Interfaz Java Swing
+          |
+          v
+    Lógica de negocio
+          |
+          v
+   Gestión de registros
+          |
+          v
+     Archivo CSV
+     (mermas.csv)
+```
 
-Dependencias
-  °JUnit (pruebas)
-  °Librerías estándar de Java
+La información se almacena localmente, sin necesidad de una base de datos externa.
 
-Infraestructura
- °No requiere servidor web
- °No requiere base de datos
- °Funciona localmente
+## 5. Tabla de contenidos
 
-Instalación
-1. Clonar repositorio
-git clone git clone https://github.com/Ochurus05/merma-sistema.git
-cd sistema-merma-mcd
-2. Abrir en NetBeans
-File → Open Project
-Seleccionar carpeta del proyecto
+1. Descripción del proyecto
+2. Problema identificado
+3. Solución propuesta
+4. Arquitectura
+5. Requerimientos
+6. Instalación
+7. Configuración
+8. Uso del sistema
+9. Pruebas automatizadas
+10. Integración continua
+11. Control de versiones
+12. Contribución
+13. Roadmap
 
-Ejecutar aplicación
-Click derecho → Run Project
-O ejecutar clase Main.java
+## 6. Requerimientos
 
-Ejecutar pruebas
-mvn test
+### Software
 
-Despliegue
-Local
-Ejecutar .jar generado:
-java -jar sistema-merma.jar
-Nube (opcional)
-Puede desplegarse en servicios como Heroku (modo Java app)
+- Java JDK 17 o superior.
+- Apache NetBeans IDE.
+- Apache Maven.
+- Git.
 
-Configuración
-Archivo principal
+### Dependencias
+
+- JUnit 5 para pruebas automatizadas.
+- Librerías estándar de Java.
+
+### Infraestructura
+
+- No requiere servidor web.
+- No requiere base de datos.
+- Funciona localmente en una computadora.
+
+## 7. Instalación
+
+### 7.1 Clonar el repositorio
+
+```bash
+git clone https://github.com/Ochurus05/merma-sistema.git
+```
+
+Entrar a la carpeta:
+
+```bash
+cd merma-sistema
+```
+
+### 7.2 Abrir el proyecto
+
+1. Abrir Apache NetBeans.
+2. Seleccionar File → Open Project.
+3. Buscar la carpeta `merma-sistema`.
+4. Abrir el proyecto.
+
+### 7.3 Compilar el proyecto
+
+En NetBeans:
+
+1. Hacer clic derecho sobre el proyecto.
+2. Seleccionar Clean and Build.
+3. Esperar a que aparezca BUILD SUCCESS.
+
+### 7.4 Ejecutar la aplicación
+
+1. Hacer clic derecho sobre el proyecto.
+2. Seleccionar Run.
+
+También puede ejecutarse desde la clase principal `sistema.Main`, configurada en Maven.
+
+## 8. Configuración
+
+El archivo de almacenamiento utilizado es:
+
+```text
 mermas.csv
-Parámetros configurables
-Lista de productos (en código)
-Ruta del archivo CSV
+```
 
-Uso
--Usuario final
-1. Abrir aplicación
-2. Seleccionar producto
-3. Ingresar cantidad
-4. Presionar:
-"Registrar Manual"
-"Automático"
-5. Consultar reportes
+La aplicación utiliza este archivo para conservar los registros de merma.
 
-Usuario administrador
-°Validar datos registrados
-°Revisar archivo CSV
-°Ejecutar reportes
-°Gestionar productos (en código)
+La lista de productos se administra mediante la funcionalidad correspondiente del sistema.
 
-Contribución
-Pasos para contribuir
+## 9. Uso del sistema
 
-# 1. Clonar repo
-git clone git clone https://github.com/Ochurus05/merma-sistema.git
+### Usuario final
 
-# 2. Crear branch
-git checkout -b feature/nueva-funcionalidad
+1. Abrir la aplicación.
+2. Acceder al menú de productos.
+3. Seleccionar o integrar los productos necesarios.
+4. Ingresar la cantidad de merma.
+5. Registrar la merma.
+6. Consultar el historial.
+7. Revisar los reportes semanales y mensuales.
 
-# 3. Hacer cambios
-git add .
-git commit -m "Nueva funcionalidad"
+### Usuario administrador
 
-# 4. Subir cambios
-git push origin feature/nueva-funcionalidad
+- Revisar los registros almacenados.
+- Consultar el archivo CSV.
+- Revisar los reportes.
+- Gestionar los productos disponibles.
 
-# 5. Crear Pull Request en GitHub
-Flujo de trabajo
-°main → producción
-°develop → desarrollo
-°branches → features
+## 10. Pruebas automatizadas
 
-Roadmap
-Próximas mejoras
-°Interfaz gráfica avanzada (JTable)
-°Exportación a Excel
-°Sistema de login
-°Integración con base de datos
-°Dashboard con gráficas
-°Versión móvil
+El proyecto utiliza JUnit 5 para validar condiciones básicas del registro de merma.
 
-Video de demostración
+Se implementaron tres pruebas unitarias:
 
+- Validar cantidades positivas.
+- Rechazar cantidades negativas en la prueba unitaria.
+- Rechazar cantidades iguales a cero en la prueba unitaria.
 
-Producto
-Ejecutable
-
-Archivo generado:
-
-sistema-merma.jar
-Ejecución
-java -jar sistema-merma.jar
-
-## Control de versiones e integración continua
-
-El proyecto utiliza las siguientes herramientas:
-
-- GitHub: alojamiento del código fuente y control de versiones.
-- Zube: organización y seguimiento de historias de usuario y tareas.
-- Drone CI: integración continua y validación automática del proyecto.
-
-### Ramas principales
-
-- main: contiene la versión estable del proyecto.
-- develop: se utiliza para integrar y probar cambios durante el desarrollo.
-
-### Integración continua con Drone
-
-Se configuró un pipeline mediante el archivo `.drone.yml`.
-
-El pipeline ejecuta el siguiente comando:
-
-mvn -B clean verify
-
-Este proceso permite compilar el proyecto y ejecutar las pruebas automatizadas utilizando Java 17 y Maven.
-📌 Notas finales
-
-Este proyecto fue desarrollado con fines académicos para mejorar el proceso de captura de merma en operaciones reales de McDonald's, aplicando buenas prácticas de desarrollo, control de versiones y gestión de proyectos.
+### Resultadosón de proyectos.
